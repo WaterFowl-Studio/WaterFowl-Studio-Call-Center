@@ -3,79 +3,92 @@
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
+  margin: 0;
   display: grid;
   place-items: center;
-  background: #101318;
-  color: #f5f7fa;
-  font-family: system-ui, sans-serif;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at top, #203b45 0%, transparent 55%),
+    #10151a;
+  color: #f4f7f8;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .call-card {
-  width: min(360px, calc(100% - 32px));
-  padding: 32px 24px;
+  width: min(390px, 100%);
+  padding: 40px 28px 32px;
   text-align: center;
-  background: #1b2028;
-  border: 1px solid #303743;
-  border-radius: 24px;
-  box-shadow: 0 20px 60px #0008;
+  background: #192128;
+  border: 1px solid #34434b;
+  border-radius: 26px;
+  box-shadow: 0 24px 70px #0008;
 }
 
-.brand {
-  margin: 0 0 36px;
-  color: #aab4c2;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.avatar {
-  width: 88px;
-  height: 88px;
-  margin: 0 auto 20px;
+.brand-mark {
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 28px;
   display: grid;
   place-items: center;
+  border: 1px solid #8fc8b2;
   border-radius: 50%;
-  background: #315a70;
-  font-size: 34px;
+  background: linear-gradient(145deg, #326b64, #244c54);
+  color: #f5fffb;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #9fc8b8;
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.18em;
 }
 
 h1 {
   margin: 0;
-  font-size: 24px;
+  font-size: clamp(24px, 7vw, 30px);
+  line-height: 1.2;
 }
 
 .subtitle {
-  margin: 8px 0 28px;
-  color: #aab4c2;
+  margin: 9px 0 30px;
+  color: #afbbc2;
+  font-size: 16px;
 }
 
 .status {
   min-height: 24px;
-  margin-bottom: 28px;
-  color: #9ed7b1;
+  margin-bottom: 24px;
+  color: #b6d9c9;
   font-size: 14px;
 }
 
 button {
-  min-width: 150px;
-  padding: 14px 22px;
+  width: 100%;
+  padding: 15px 22px;
   border: 0;
-  border-radius: 999px;
-  background: #e74c3c;
-  color: white;
+  border-radius: 12px;
+  background: #d94b48;
+  color: #fff;
   font: inherit;
-  font-weight: 650;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
 }
 
 button:hover {
-  background: #d84032;
+  background: #c93d3a;
+}
+
+button:active {
+  transform: scale(0.98);
 }
 
 button:focus-visible {
-  outline: 3px solid white;
+  outline: 3px solid #f4f7f8;
   outline-offset: 3px;
 }
