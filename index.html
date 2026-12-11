@@ -17,7 +17,11 @@
     <section class="call-screen" aria-label="Call screen">
       <p class="call-label">Calling</p>
 
-      <div class="avatar" aria-hidden="true">WF</div>
+      <img
+        class="logo"
+        src="./assets/WaterFowl.png"
+        alt="WaterFowl Studios logo"
+      >
 
       <h1>WaterFowl Studios</h1>
       <p class="team-name">Support Team</p>
@@ -56,7 +60,6 @@
       </button>
 
       <p class="audio-error" id="audioError" role="alert" hidden></p>
-      <a class="audio-link" href="./assets/Hold.mp3">Test the hold music file</a>
     </section>
   </main>
 
@@ -78,15 +81,15 @@
     audio.addEventListener("error", () => {
       const code = audio.error?.code;
       const details = {
-        1: "Loading was interrupted.",
-        2: "The file could not be fetched. Check that assets/Hold.mp3 is committed.",
-        3: "The browser could not decode the audio.",
+        1: "Audio loading was interrupted.",
+        2: "Could not fetch assets/Hold.mp3.",
+        3: "Could not decode the audio.",
         4: "The audio format is unsupported."
       };
 
       showError(
         `Audio error ${code ?? "unknown"}: ${
-          details[code] ?? "Could not load the audio file."
+          details[code] ?? "Could not load the audio."
         }`
       );
     });
@@ -97,13 +100,13 @@
       if (audio.paused) {
         try {
           await audio.play();
-          status.textContent = "Connected · hold music playing";
+          status.textContent = "Connected";
           buttonText.textContent = "Hang up";
           button.classList.add("hang-up");
         } catch (error) {
           showError(
             `Playback failed (${error.name}): ${
-              error.message || "Check that assets/Hold.mp3 exists and is a valid MP3."
+              error.message || "Check that assets/Hold.mp3 exists."
             }`
           );
         }
