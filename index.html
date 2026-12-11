@@ -51,17 +51,16 @@
       </div>
 
       <button id="callButton" class="call-button" type="button">
-        <span aria-hidden="true">●</span>
+        <span id="buttonIcon" aria-hidden="true">●</span>
         <span id="buttonText">Call</span>
       </button>
 
-      <p class="audio-error" id="audioError" hidden></p>
-
-      <a class="audio-link" href="./assets/Hold.wav">Test the hold music file</a>
+      <p class="audio-error" id="audioError" role="alert" hidden></p>
+      <a class="audio-link" href="./assets/Hold.mp3">Test the hold music file</a>
     </section>
   </main>
 
-  <audio id="holdMusic" loop preload="auto"></audio>
+  <audio id="holdMusic" src="./assets/Hold.mp3" preload="auto" loop></audio>
 
   <script>
     const audio = document.getElementById("holdMusic");
@@ -70,11 +69,7 @@
     const status = document.getElementById("status");
     const audioError = document.getElementById("audioError");
 
-    // Resolves correctly whether the site is hosted at the domain root
-    // or in a GitHub Pages repository subfolder.
-    audio.src = new URL("assets/Hold.wav", document.baseURI).href;
-
-    function showAudioError(message) {
+    function showError(message) {
       audioError.hidden = false;
       audioError.textContent = message;
       status.textContent = "Audio could not play";
@@ -84,15 +79,15 @@
       const code = audio.error?.code;
       const details = {
         1: "Loading was interrupted.",
-        2: "The browser could not fetch the file. Check the deployed file path.",
-        3: "The browser found the file but could not decode its audio.",
-        4: "The file format or audio encoding is not supported."
+        2: "The file could not be fetched. Check that assets/Hold.mp3 is committed.",
+        3: "The browser could not decode the audio.",
+        4: "The audio format is unsupported."
       };
 
-      showAudioError(
+      showError(
         `Audio error ${code ?? "unknown"}: ${
-          details[code] ?? "The browser could not load the audio."
-        } File: ${audio.currentSrc}`
+          details[code] ?? "Could not load the audio file."
+        }`
       );
     });
 
@@ -106,8 +101,10 @@
           buttonText.textContent = "Hang up";
           button.classList.add("hang-up");
         } catch (error) {
-          showAudioError(
-            `Playback failed (${error.name}): ${error.message || "Check the audio file and its encoding."}`
+          showError(
+            `Playback failed (${error.name}): ${
+              error.message || "Check that assets/Hold.mp3 exists and is a valid MP3."
+            }`
           );
         }
       } else {
