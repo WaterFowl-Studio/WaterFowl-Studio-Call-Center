@@ -3,51 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191d">
   <title>WaterFowl Studios Support Team</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="call-card">
-    <div class="brand-mark" aria-hidden="true">WF</div>
+  <main class="phone">
+    <header class="status-bar">
+      <span>9:41</span>
+      <span aria-label="Mobile signal, Wi-Fi, and battery">● ● ▰</span>
+    </header>
 
-    <p class="eyebrow">SUPPORT</p>
-    <h1>WaterFowl Studios</h1>
-    <p class="subtitle">Support Team</p>
+    <section class="call-screen" aria-label="Call screen">
+      <p class="call-label">Calling</p>
 
-    <div class="status" id="status" aria-live="polite">
-      Ready to call
-    </div>
+      <div class="avatar" aria-hidden="true">WF</div>
 
-    <button id="callButton" type="button">Start call</button>
+      <h1>WaterFowl Studios</h1>
+      <p class="team-name">Support Team</p>
+      <p class="call-status" id="status" aria-live="polite">Ready to call</p>
 
-    <audio id="holdMusic" src="./assets/Hold.wav" preload="auto" loop></audio>
+      <div class="call-controls" aria-label="Call controls">
+        <button class="control" type="button" aria-label="Mute">
+          <span class="control-icon">◖</span>
+          <span>Mute</span>
+        </button>
+        <button class="control" type="button" aria-label="Keypad">
+          <span class="control-icon">▦</span>
+          <span>Keypad</span>
+        </button>
+        <button class="control" type="button" aria-label="Speaker">
+          <span class="control-icon">◖))</span>
+          <span>Speaker</span>
+        </button>
+        <button class="control" type="button" aria-label="Add call">
+          <span class="control-icon">＋</span>
+          <span>Add call</span>
+        </button>
+        <button class="control" type="button" aria-label="Video">
+          <span class="control-icon">▰</span>
+          <span>Video</span>
+        </button>
+        <button class="control" type="button" aria-label="More options">
+          <span class="control-icon">•••</span>
+          <span>More</span>
+        </button>
+      </div>
+
+      <button id="callButton" class="call-button" type="button">
+        <span aria-hidden="true">●</span>
+        <span id="buttonText">Call</span>
+      </button>
+
+      <p class="audio-error" id="audioError" hidden></p>
+
+      <a class="audio-link" href="./assets/Hold.wav">Test the hold music file</a>
+    </section>
   </main>
+
+  <audio id="holdMusic" loop preload="auto"></audio>
 
   <script>
     const audio = document.getElementById("holdMusic");
     const button = document.getElementById("callButton");
+    const buttonText = document.getElementById("buttonText");
     const status = document.getElementById("status");
+    const audioError = document.getElementById("audioError");
+
+    // Resolves correctly whether the site is hosted at the domain root
+    // or in a GitHub Pages repository subfolder.
+    audio.src = new URL("assets/Hold.wav", document.baseURI).href;
+
+    function showAudioError(message) {
+      audioError.hidden = false;
+      audioError.textContent = message;
+      status.textContent = "Audio could not play";
+    }
 
     audio.addEventListener("error", () => {
-      status.textContent =
-        "Audio could not load. Check that assets/Hold.wav exists and the filename matches exactly.";
+      const code = audio.error?.code;
+      const details = {
+        1: "Loading was interrupted.",
+        2: "The browser could not fetch the file. Check the deployed file path.",
+        3: "The browser found the file but could not decode its audio.",
+        4: "The file format or audio encoding is not supported."
+      };
+
+      showAudioError(
+        `Audio error ${code ?? "unknown"}: ${
+          details[code] ?? "The browser could not load the audio."
+        } File: ${audio.currentSrc}`
+      );
     });
 
     button.addEventListener("click", async () => {
+      audioError.hidden = true;
+
       if (audio.paused) {
         try {
           await audio.play();
-          status.textContent = "Playing hold music";
-          button.textContent = "Hang up";
+          status.textContent = "Connected · hold music playing";
+          buttonText.textContent = "Hang up";
+          button.classList.add("hang-up");
         } catch (error) {
-          status.textContent =
-            "Could not play audio. Check the file path, filename capitalization, and WAV format.";
+          showAudioError(
+            `Playback failed (${error.name}): ${error.message || "Check the audio file and its encoding."}`
+          );
         }
       } else {
         audio.pause();
         audio.currentTime = 0;
         status.textContent = "Call ended";
-        button.textContent = "Start call";
+        buttonText.textContent = "Call";
+        button.classList.remove("hang-up");
       }
     });
   </script>
