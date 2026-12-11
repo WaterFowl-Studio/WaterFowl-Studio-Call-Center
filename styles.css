@@ -2,93 +2,184 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: dark;
+  font-family: Roboto, "Arial", sans-serif;
+  background: #0e1013;
+  color: #f4f4f5;
+}
+
 body {
   min-height: 100vh;
   margin: 0;
   display: grid;
   place-items: center;
   padding: 24px;
-  background:
-    radial-gradient(ellipse at top, #203b45 0%, transparent 55%),
-    #10151a;
-  color: #f4f7f8;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.call-card {
+.phone {
   width: min(390px, 100%);
-  padding: 40px 28px 32px;
-  text-align: center;
-  background: #192128;
-  border: 1px solid #34434b;
-  border-radius: 26px;
-  box-shadow: 0 24px 70px #0008;
+  min-height: 760px;
+  overflow: hidden;
+  border: 1px solid #34373c;
+  border-radius: 34px;
+  background:
+    radial-gradient(ellipse at 50% 35%, #303237 0%, #1d1f23 42%, #17191d 76%);
+  box-shadow: 0 28px 80px #0009;
 }
 
-.brand-mark {
-  width: 86px;
-  height: 86px;
-  margin: 0 auto 28px;
+.status-bar {
+  height: 48px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.call-screen {
+  min-height: 710px;
+  padding: 28px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.call-label {
+  margin: 4px 0 24px;
+  color: #b9bbc0;
+  font-size: 14px;
+}
+
+.avatar {
+  width: 82px;
+  height: 82px;
+  margin-bottom: 20px;
   display: grid;
   place-items: center;
-  border: 1px solid #8fc8b2;
+  border: 1px solid #687d73;
   border-radius: 50%;
-  background: linear-gradient(145deg, #326b64, #244c54);
-  color: #f5fffb;
+  background: linear-gradient(145deg, #587b6d, #334940);
+  color: white;
   font-size: 27px;
-  font-weight: 750;
-  letter-spacing: 0.04em;
-}
-
-.eyebrow {
-  margin: 0 0 8px;
-  color: #9fc8b8;
-  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.18em;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(24px, 7vw, 30px);
-  line-height: 1.2;
+  font-size: 25px;
+  font-weight: 500;
 }
 
-.subtitle {
-  margin: 9px 0 30px;
-  color: #afbbc2;
+.team-name {
+  margin: 8px 0 0;
+  color: #c4c5c8;
   font-size: 16px;
 }
 
-.status {
-  min-height: 24px;
-  margin-bottom: 24px;
-  color: #b6d9c9;
+.call-status {
+  min-height: 20px;
+  margin: 12px 0 32px;
+  color: #b9bbc0;
   font-size: 14px;
 }
 
-button {
+.call-controls {
   width: 100%;
-  padding: 15px 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 12px;
+  margin-bottom: 34px;
+}
+
+.control {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
   border: 0;
-  border-radius: 12px;
-  background: #d94b48;
+  background: transparent;
+  color: #dedfe1;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.control-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #41444a;
+  border-radius: 50%;
+  background: #303237;
+  color: #f2f2f3;
+  font-size: 20px;
+}
+
+.control:hover .control-icon {
+  background: #41444a;
+}
+
+.call-button {
+  width: 72px;
+  height: 72px;
+  margin-top: auto;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: #2e9d68;
   color: #fff;
   font: inherit;
-  font-weight: 700;
+  font-size: 12px;
   cursor: pointer;
-  transition: background 150ms ease, transform 150ms ease;
+  box-shadow: 0 6px 22px #0005;
 }
 
-button:hover {
-  background: #c93d3a;
+.call-button > span:first-child {
+  font-size: 22px;
+  line-height: 1;
 }
 
-button:active {
-  transform: scale(0.98);
+.call-button:hover {
+  background: #27885a;
 }
 
-button:focus-visible {
-  outline: 3px solid #f4f7f8;
-  outline-offset: 3px;
+.call-button.hang-up {
+  background: #dc4b4b;
+}
+
+.call-button.hang-up:hover {
+  background: #c93e3e;
+}
+
+.audio-error {
+  max-width: 100%;
+  margin: 16px 0 0;
+  overflow-wrap: anywhere;
+  color: #ffaaa5;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.audio-link {
+  margin-top: 14px;
+  color: #b9bbc0;
+  font-size: 12px;
+}
+
+.audio-link:hover {
+  color: #fff;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
