@@ -4,7 +4,7 @@
 
 :root {
   color-scheme: dark;
-  font-family: Roboto, "Arial", sans-serif;
+  font-family: Roboto, Arial, sans-serif;
   background: #0e1013;
   color: #f4f4f5;
 }
@@ -142,7 +142,7 @@ h1 {
   box-shadow: 0 6px 22px #0005;
 }
 
-.call-button > span:first-child {
+.call-button #buttonIcon {
   font-size: 22px;
   line-height: 1;
 }
