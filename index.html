@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Samson Call — WaterFowl Studios</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>WaterFowl Studios Support Team</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <main class="call-card">
-    <p class="brand">Samson Call</p>
+    <div class="brand-mark" aria-hidden="true">WF</div>
 
-    <div class="avatar" aria-hidden="true">WF</div>
-
+    <p class="eyebrow">SUPPORT</p>
     <h1>WaterFowl Studios</h1>
     <p class="subtitle">Support Team</p>
 
-    <p class="status" id="status" aria-live="polite">Ready to call</p>
+    <div class="status" id="status" aria-live="polite">
+      Ready to call
+    </div>
 
-    <button id="callButton" type="button">Call</button>
+    <button id="callButton" type="button">Start call</button>
 
-    <audio id="holdMusic" src="assets/Hold.wav" preload="auto" loop></audio>
+    <audio id="holdMusic" src="./assets/Hold.wav" preload="auto" loop></audio>
   </main>
 
   <script>
@@ -27,23 +28,26 @@
     const button = document.getElementById("callButton");
     const status = document.getElementById("status");
 
+    audio.addEventListener("error", () => {
+      status.textContent =
+        "Audio could not load. Check that assets/Hold.wav exists and the filename matches exactly.";
+    });
+
     button.addEventListener("click", async () => {
       if (audio.paused) {
         try {
           await audio.play();
-          status.textContent = "Connected — playing hold music";
-          button.textContent = "Hang Up";
-          button.setAttribute("aria-label", "Hang up");
+          status.textContent = "Playing hold music";
+          button.textContent = "Hang up";
         } catch (error) {
           status.textContent =
-            "Could not play audio. Check that assets/Hold.wav exists.";
+            "Could not play audio. Check the file path, filename capitalization, and WAV format.";
         }
       } else {
         audio.pause();
         audio.currentTime = 0;
         status.textContent = "Call ended";
-        button.textContent = "Call";
-        button.setAttribute("aria-label", "Call");
+        button.textContent = "Start call";
       }
     });
   </script>
