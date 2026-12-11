@@ -48,23 +48,16 @@ body {
 }
 
 .call-label {
-  margin: 4px 0 24px;
+  margin: 4px 0 20px;
   color: #b9bbc0;
   font-size: 14px;
 }
 
-.avatar {
-  width: 82px;
-  height: 82px;
-  margin-bottom: 20px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #687d73;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #587b6d, #334940);
-  color: white;
-  font-size: 27px;
-  font-weight: 700;
+.logo {
+  width: 112px;
+  height: 92px;
+  margin-bottom: 16px;
+  object-fit: contain;
 }
 
 h1 {
@@ -168,18 +161,7 @@ h1 {
   line-height: 1.5;
 }
 
-.audio-link {
-  margin-top: 14px;
-  color: #b9bbc0;
-  font-size: 12px;
-}
-
-.audio-link:hover {
-  color: #fff;
-}
-
-button:focus-visible,
-a:focus-visible {
+button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 4px;
 }
