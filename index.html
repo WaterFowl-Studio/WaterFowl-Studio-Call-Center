@@ -3,93 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Samson Call</title>
+  <title>Samson Call — WaterFowl Studios</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="call-card">
-    <div class="logo" aria-hidden="true">☎</div>
+    <p class="brand">Samson Call</p>
+
+    <div class="avatar" aria-hidden="true">WF</div>
 
     <h1>WaterFowl Studios</h1>
     <p class="subtitle">Support Team</p>
 
-    <div id="status" class="status" aria-live="polite">Ready to call</div>
-    <div id="timer" class="timer" aria-label="Call duration">00:00</div>
+    <p class="status" id="status" aria-live="polite">Ready to call</p>
 
-    <button id="hangup" type="button">Start call</button>
-    <p id="hint" class="hint">Press Start call to connect.</p>
+    <button id="callButton" type="button">Call</button>
 
-    <audio id="holdMusic" src="assets/Hold.wav" loop preload="auto"></audio>
+    <audio id="holdMusic" src="assets/Hold.wav" preload="auto" loop></audio>
   </main>
 
   <script>
-    const audio = document.querySelector("#holdMusic");
-    const statusText = document.querySelector("#status");
-    const timer = document.querySelector("#timer");
-    const button = document.querySelector("#hangup");
-    const hint = document.querySelector("#hint");
+    const audio = document.getElementById("holdMusic");
+    const button = document.getElementById("callButton");
+    const status = document.getElementById("status");
 
-    let seconds = 0;
-    let timerInterval = null;
-    let callActive = false;
-
-    function formatTime(totalSeconds) {
-      const minutes = Math.floor(totalSeconds / 60);
-      const remainingSeconds = totalSeconds % 60;
-
-      return (
-        String(minutes).padStart(2, "0") +
-        ":" +
-        String(remainingSeconds).padStart(2, "0")
-      );
-    }
-
-    async function startCall() {
-      if (callActive) return;
-
-      try {
-        await audio.play();
-        callActive = true;
-        seconds = 0;
-
-        statusText.textContent = "On hold";
-        button.textContent = "Hang up";
-        hint.textContent = "Playing hold music…";
-
-        timerInterval = setInterval(() => {
-          seconds++;
-          timer.textContent = formatTime(seconds);
-        }, 1000);
-      } catch (error) {
-        statusText.textContent = "Unable to play audio";
-        hint.textContent = "Check that assets/Hold.wav exists and try again.";
-      }
-    }
-
-    function hangUp() {
-      if (!callActive) {
-        startCall();
-        return;
-      }
-
-      audio.pause();
-      audio.currentTime = 0;
-      clearInterval(timerInterval);
-      timerInterval = null;
-      callActive = false;
-
-      statusText.textContent = "Call ended";
-      timer.textContent = formatTime(seconds);
-      button.textContent = "Call ended";
-      button.disabled = true;
-      hint.textContent = "";
-    }
-
-    button.addEventListener("click", () => {
-      if (callActive) {
-        hangUp();
+    button.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          status.textContent = "Connected — playing hold music";
+          button.textContent = "Hang Up";
+          button.setAttribute("aria-label", "Hang up");
+        } catch (error) {
+          status.textContent =
+            "Could not play audio. Check that assets/Hold.wav exists.";
+        }
       } else {
-        startCall();
+        audio.pause();
+        audio.currentTime = 0;
+        status.textContent = "Call ended";
+        button.textContent = "Call";
+        button.setAttribute("aria-label", "Call");
       }
     });
   </script>
